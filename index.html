@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zee Yaad</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+
+    body, html { height: 100%; overflow: hidden; background: #000; }
+
+    /* الخلفية فيديو أنمي */
+    .background-video {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -3;
+        filter: brightness(0.3) contrast(1.2);
+    }
+
+    /* نجوم متحركة */
+    .stars {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        overflow: hidden;
+    }
+
+    .star {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.8;
+        animation: twinkle linear infinite;
+    }
+
+    @keyframes twinkle {
+        0% { transform: scale(1); opacity: 0.5; }
+        50% { transform: scale(1.5); opacity: 1; }
+        100% { transform: scale(1); opacity: 0.5; }
+    }
+
+    /* أضواء نيون متحركة */
+    .neon-overlay {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: radial-gradient(circle, rgba(255,0,255,0.1) 0%, transparent 70%);
+        z-index: -1;
+        animation: neonMove 10s linear infinite alternate;
+    }
+
+    @keyframes neonMove {
+        0% { transform: translate(0,0); }
+        50% { transform: translate(50px, 30px); }
+        100% { transform: translate(0,0); }
+    }
+
+    .container {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        padding: 50px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .logo {
+        width: 300px;
+        height: 300px;
+        background: url('logo.png') no-repeat center/cover;
+        border-radius: 25px;
+        box-shadow: 0 0 50px #ff00ff, 0 0 100px #00ffff;
+        animation: glow 2s infinite alternate;
+        margin-bottom: 60px;
+    }
+
+    @keyframes glow {
+        0% { box-shadow: 0 0 30px #ff00ff, 0 0 60px #00ffff; transform: scale(1); }
+        50% { box-shadow: 0 0 60px #ff00ff, 0 0 120px #00ffff; transform: scale(1.05); }
+        100% { box-shadow: 0 0 40px #ff00ff, 0 0 80px #00ffff; transform: scale(1); }
+    }
+
+    h1 {
+        font-size: 80px;
+        margin-bottom: 60px;
+        text-shadow: 3px 3px 30px #ff00ff, 0 0 40px #00ffff;
+        letter-spacing: 2px;
+    }
+
+    .links {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        width: 400px;
+    }
+
+    .link-btn {
+        background: linear-gradient(135deg, #ff00ff, #00ffff);
+        padding: 30px;
+        border-radius: 25px;
+        text-align: center;
+        font-size: 28px;
+        color: #fff;
+        text-decoration: none;
+        transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+        box-shadow: 0 0 40px #ff00ff, 0 0 80px #00ffff;
+        backdrop-filter: blur(5px);
+    }
+
+    .link-btn:hover {
+        transform: scale(1.15) rotate(-1deg);
+        box-shadow: 0 0 80px #ff00ff, 0 0 160px #00ffff;
+        background: linear-gradient(45deg, #00ffff, #ff00ff);
+    }
+
+    @media (max-width: 768px) {
+        .links { width: 90%; gap: 25px; }
+        h1 { font-size: 55px; }
+        .link-btn { font-size: 22px; padding: 20px; }
+        .logo { width: 200px; height: 200px; }
+    }
+</style>
+</head>
+<body>
+
+<!-- خلفية فيديو أنمي -->
+<video class="background-video" autoplay muted loop>
+    <source src="anime-background.mp4" type="video/mp4">
+    Il tuo browser non supporta il video.
+</video>
+
+<!-- نجوم متحركة -->
+<div class="stars"></div>
+
+<!-- أضواء نيون -->
+<div class="neon-overlay"></div>
+
+<div class="container">
+    <div class="logo"></div>
+    <h1>Zee Yaad</h1>
+    <div class="links">
+        <a class="link-btn" href="https://www.instagram.com/ziyad_3askary?igsh=MWVtbmlxeHh6MTg2ag==" target="_blank">Instagram</a>
+        <a class="link-btn" href="https://www.facebook.com/zee.aad.2025" target="_blank">Facebook</a>
+        <a class="link-btn" href="mailto:Ziyaddiba3@gmail.com">Gmail</a>
+        <a class="link-btn" href="https://wa.me/212619520416" target="_blank">WhatsApp</a>
+    </div>
+</div>
+
+<script>
+    // إنشاء نجوم متحركة
+    const starsContainer = document.querySelector('.stars');
+    const numStars = 100;
+    for (let i = 0; i < numStars; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.style.width = star.style.height = Math.random() * 3 + 1 + 'px';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        starsContainer.appendChild(star);
+    }
+</script>
+
+</body>
+</html>
